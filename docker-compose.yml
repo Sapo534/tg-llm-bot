@@ -1,0 +1,15 @@
+services:
+  bot:
+    build: .
+    image: tg-llm-bot:latest
+    container_name: tg-llm-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    init: true
+    # Long polling needs no inbound ports.
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
