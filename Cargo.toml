@@ -1,0 +1,23 @@
+[package]
+name = "tg-llm-bot"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Telegram bot that answers messages with a DeepSeek LLM"
+license = "MIT"
+
+[dependencies]
+anyhow = "1"
+dotenvy = "0.15"
+reqwest = { version = "0.13", features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+teloxide = { version = "0.17", default-features = false, features = ["ctrlc_handler", "rustls", "tracing"] }
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+lto = "thin"
+strip = true
